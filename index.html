@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101018" />
+  <title>SonicLab — Audio workspace</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Sonic<span class="brand-light">Lab</span><small>CREATIVE AUDIO WORKSPACE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-tool="studio"><span>◫</span> Audio Studio</button>
+      <button class="nav-item" data-tool="splitter"><span>✣</span> AI Splitter <em>AI</em></button>
+      <button class="nav-item" data-tool="pitch"><span>⌁</span> Pitch & Speed</button>
+      <button class="nav-item" data-tool="detect"><span>⌗</span> Key & BPM</button>
+      <div class="nav-label second">TOOLS</div>
+      <button class="nav-item" data-tool="cutter"><span>⌁</span> Audio Cutter</button>
+      <button class="nav-item" data-tool="joiner"><span>⊕</span> Audio Joiner</button>
+      <button class="nav-item" data-tool="recorder"><span>◉</span> Recorder</button>
+      <button class="nav-item" data-tool="karaoke"><span>♫</span> Karaoke</button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Local audio workspace</span><small>Files stay in your browser</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> <b id="crumb-current">Audio Studio</b></div>
+        <div class="top-actions"><span class="privacy"><i></i> Private session</span><button class="icon-btn" id="theme-toggle" title="Toggle theme">◐</button><div class="avatar">SL</div></div>
+      </header>
+      <section class="content">
+        <div class="hero">
+          <div><div class="eyebrow"><span class="pulse"></span> YOUR SOUND, YOUR SPACE</div><h1 id="page-title">Make something <span>sound better.</span></h1><p id="page-subtitle">A focused workspace for shaping, splitting and polishing audio.</p></div>
+          <div class="hero-orb"><div class="orb-ring"></div><div class="orb-core">♫</div></div>
+        </div>
+
+        <section class="upload-card" id="upload-card">
+          <input type="file" id="audio-input" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" hidden />
+          <div class="upload-icon">↥</div>
+          <h2>Drop your audio here</h2>
+          <p>or <button class="text-button" id="browse-btn">browse files</button> from your device</p>
+          <div class="file-hints"><span>WAV</span><span>MP3</span><span>M4A</span><span>OGG</span><span>Up to browser memory limits</span></div>
+        </section>
+
+        <section class="editor-card hidden" id="editor-card">
+          <div class="track-head"><div class="track-info"><div class="track-art">♫</div><div><h3 id="track-name">Audio track</h3><p id="track-meta">Ready to edit</p></div></div><button class="subtle-btn" id="replace-btn">Replace file</button></div>
+          <canvas id="waveform" height="150" aria-label="Audio waveform"></canvas>
+          <div class="time-row"><span id="current-time">00:00</span><span id="duration">00:00</span></div>
+          <div class="transport"><button class="play-btn" id="play-btn" aria-label="Play">▶</button><div class="transport-label"><b id="transport-state">Ready to play</b><small>Preview your audio</small></div><div class="volume-wrap"><span>VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".85" /></div></div>
+          <div class="editor-controls">
+            <div class="control-group"><label for="trim-start">START (SEC)</label><input id="trim-start" type="number" min="0" step=".1" value="0" /></div>
+            <div class="control-group"><label for="trim-end">END (SEC)</label><input id="trim-end" type="number" min="0" step=".1" value="0" /></div>
+            <button class="primary-btn" id="export-trim">Export selection <span>↓</span></button>
+          </div>
+        </section>
+
+        <section class="tool-panel hidden" id="tool-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SONICLAB TOOL</div><h2 id="tool-title">Tool</h2><p id="tool-description"></p></div><div class="tool-symbol" id="tool-symbol">♫</div></div>
+          <div id="tool-body"></div>
+        </section>
+
+        <section class="feature-grid" id="feature-grid">
+          <button class="feature-card" data-tool="splitter"><span class="feature-icon violet">✣</span><span><b>AI Stem Splitter</b><small>Separate vocals, drums, bass & more</small></span><span class="arrow">↗</span></button>
+          <button class="feature-card" data-tool="pitch"><span class="feature-icon blue">⌁</span><span><b>Pitch & Speed</b><small>Shape pitch and playback tempo</small></span><span class="arrow">↗</span></button>
+          <button class="feature-card" data-tool="detect"><span class="feature-icon orange">⌗</span><span><b>Key & BPM Finder</b><small>Discover tempo and musical key</small></span><span class="arrow">↗</span></button>
+          <button class="feature-card" data-tool="cutter"><span class="feature-icon green">⌁</span><span><b>Audio Cutter</b><small>Trim the moments that matter</small></span><span class="arrow">↗</span></button>
+          <button class="feature-card" data-tool="joiner"><span class="feature-icon pink">⊕</span><span><b>Audio Joiner</b><small>Combine tracks into one file</small></span><span class="arrow">↗</span></button>
+          <button class="feature-card" data-tool="recorder"><span class="feature-icon red">◉</span><span><b>Voice Recorder</b><small>Capture audio from your mic</small></span><span class="arrow">↗</span></button>
+          <button class="feature-card" data-tool="karaoke"><span class="feature-icon yellow">♫</span><span><b>Karaoke Mode</b><small>Build a sing-along session</small></span><span class="arrow">↗</span></button>
+        </section>
+        <footer>SONICLAB <span>·</span> Built for creators who care about sound.</footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="src/app.js"></script>
+</body>
+</html>
